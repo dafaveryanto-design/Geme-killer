@@ -1,0 +1,49 @@
+<script>
+function darah(x,y){
+    for(let i=0;i<12;i++){
+        let d = document.createElement("div");
+        d.style.position = "absolute";
+        d.style.left = x + "px";
+        d.style.top = y + "px";
+        d.style.width = "8px";
+        d.style.height = "8px";
+        d.style.background = "red";
+        d.style.borderRadius = "50%";
+        document.body.appendChild(d);
+
+        let dx = (Math.random()-0.5)*120;
+        let dy = (Math.random()-0.5)*120;
+
+        d.animate([
+            {transform:"translate(0,0)",opacity:1},
+            {transform:`translate(${dx}px,${dy}px)`,opacity:0}
+        ],{
+            duration:600
+        });
+
+        setTimeout(()=>d.remove(),600);
+    }
+}
+
+function attack(){
+    let enemies = document.querySelectorAll(".enemy");
+
+    enemies.forEach(enemy=>{
+        let dx = Math.abs(enemy.offsetLeft-player.offsetLeft);
+        let dy = Math.abs(enemy.offsetTop-player.offsetTop);
+
+        if(dx < 80 && dy < 80){
+
+            darah(
+                enemy.offsetLeft + 20,
+                enemy.offsetTop + 20
+            );
+
+            enemy.remove();
+            score++;
+            document.getElementById("score").innerText = score;
+            spawnEnemy();
+        }
+    });
+}
+</script>
